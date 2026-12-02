@@ -1,3 +1,6 @@
+settings:
+  cache: true
+
 media:
   input: public/images
   output: /images
@@ -9,6 +12,14 @@ content:
     type: collection
     path: src/content/posts
     filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Titolo
