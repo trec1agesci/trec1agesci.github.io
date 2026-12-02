@@ -84,7 +84,7 @@ Per YouTube usa sempre `youtube-nocookie.com`; per Vimeo aggiungi `dnt=1` all'in
 ## Proprietà e accessi
 
 - Il repository appartiene all'account GitHub **`trec1agesci`**, legato all'email del gruppo. Solo questo account può cambiare le impostazioni (Pages, regole, variabili).
-- Chi mantiene il sito usa il **proprio** account GitHub, invitato come collaboratore (permesso Write).
+- Chi mantiene il sito o scrive le news usa il **proprio** account GitHub, invitato come collaboratore. Ruoli e procedura in [account e accessi](docs/account-e-accessi.md).
 - Password, codici della verifica in due passaggi e codici di recupero dell'account stanno in un gestore di password condiviso tra almeno due persone del gruppo. **Mai nel repository, mai in chat o email.**
 - L'app GitHub di Pages CMS ha accesso in scrittura a questo solo repository. Chi entra dal CMS può modificare qualsiasi news: si abilitano solo capi in servizio.
 - Il branch `main` non può essere cancellato né riscritto con un force-push (ruleset). Secret scanning e push protection sono attivi.
@@ -107,6 +107,9 @@ Né in un file, né in un commit, né in una issue o pull request, né in una bo
 ## Documentazione
 
 - [Come pubblicare una news](docs/guida-news.md): guida per i capi a Pages CMS.
+- [Account e accessi](docs/account-e-accessi.md): chi ha accesso a cosa, per ruolo.
+- [Passaggio di consegne](docs/passaggio-consegne.md): per il referente tecnico che arriva o lascia, con i problemi frequenti.
+- [Checklist annuale](docs/checklist-annuale.md): controlli di settembre.
 - [Piano di esecuzione dell'evolutiva](docs/piano-esecuzione-evolutiva.md): stato dei lavori, decisioni, richieste al gestore del dominio.
 - [Validazione del piano e roadmap](docs/Sito%20AGESCI%20Trecastagni%201%20%E2%80%93%20Validazione%20del%20piano%20e%20roadmap.md): analisi e raccomandazioni (02/12/2026).
 - [Piano di migrazione da WordPress](docs/piano-migrazione.md): documento storico (21/10/2026).

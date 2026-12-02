@@ -206,7 +206,11 @@ Piano originale:
 
 ## Fase 3 – 6 mesi
 
-### M10 – Passaggio di consegne · 4 h + 2 h/anno
+### M10 – Passaggio di consegne · 4 h + 2 h/anno · **fatto**
+
+Realizzato il 02/12/2026 (decisione utente: tre documenti separati): [account e accessi](account-e-accessi.md) (servizi, ruoli, come dare e togliere un accesso, senza nomi né credenziali), [passaggio di consegne](passaggio-consegne.md) (cambio di referente tecnico, problemi frequenti, dato personale pubblicato per errore), [checklist annuale](checklist-annuale.md) (settembre: accessi, automatismi, contenuti, dominio, prova «da zero»). La guida per pubblicare è [guida-news.md](guida-news.md) (M7). Anteprima delle PR e Sveltia non realizzate: Pages CMS basta (YAGNI). Resta a voi la prova «da zero» con un capo nuovo.
+
+Piano originale:
 
 1. `docs/come-pubblicare.md` (dalla bozza §10, con i nomi reali dei pulsanti di Pages CMS dopo M7).
 2. `docs/passaggio-consegne.md` e `docs/account-e-accessi.md` (chi ha accesso a cosa per ruolo, mai le credenziali).
