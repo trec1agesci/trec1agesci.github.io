@@ -171,7 +171,17 @@ Decisioni del 02/12/2026:
 5. Sottoresponsabili dichiarati: Stripe (pagamenti, non usato) e OpenAI (solo funzioni AI, da non usare).
 6. Modalità proposta per ridurre i dati: accesso solo con account GitHub dei capi già collaboratori, niente inviti via email, funzioni AI mai usate. In alternativa: self-hosting (server e segreti propri) o editor web di GitHub.
 
-### M8 – Automazioni · 5 h
+### M8 – Automazioni · 5 h · **fatto**
+
+Realizzato il 02/12/2026 (decisioni utente: build ferma se il calendario non si scarica, eventi dei prossimi 12 mesi):
+- `.github/dependabot.yml`: npm (minor e patch raggruppati) e azioni GitHub, settimanale. Il workflow di deploy ora fa una build di controllo sulle PR, senza pubblicare e con un gruppo di concorrenza separato.
+- `.github/workflows/links.yml`: lychee v2.9.0 a hash, il lunedì e a mano, su `dist/`; se trova link rotti la run fallisce e GitHub avvisa via email (nessuna issue, solo `contents: read`). Esclusi Facebook, Instagram, `share.google` e il dominio `trecastagni1.it` (da togliere dalle esclusioni dopo M5).
+- Calendario: `src/lib/calendar.ts` (ical.js, ricorrenze ed eccezioni gestite, fusi da VTIMEZONE) + `src/pages/capi.astro` al posto di `capi.md`; URL iCal pubblico in `src/consts.ts`. Iframe rimosso, privacy aggiornata. Download fallito → build ferma.
+- Cron giornaliero alle 4:00 UTC nel workflow di deploy.
+- Verificato: build con calendario reale (5 eventi da dicembre 2026); build con URL errato fallisce con «Calendario non scaricato: HTTP 404»; ricorrenza settimanale con EXDATE e occorrenza spostata espansa correttamente.
+- Rilevato: `npm audit` segnala 3 vulnerabilità (astro, esbuild, fast-xml-parser) preesistenti; le risolverà la prima PR di Dependabot.
+
+Piano originale:
 
 1. `.github/dependabot.yml` per `npm` e `github-actions`, settimanale.
 2. Controllo link con `lycheeverse/lychee-action` (a hash) su `dist/`, settimanale e sulle PR; apre una issue (`issues: write` solo su quel job). Esclusi Facebook e Instagram.

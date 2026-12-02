@@ -33,7 +33,7 @@ date: "2019-10-15T10:37:01.000Z"
 Per il funzionamento del sito il titolare si avvale dei seguenti fornitori, che possono trattare dati personali degli utenti per conto del titolare o come titolari autonomi, secondo le proprie informative:
 
 - **GitHub, Inc. (Microsoft)** – hosting delle pagine tramite GitHub Pages e conservazione del codice e dei contenuti del sito. [Informativa](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Google LLC** – Google Forms (modulo per la lista d'attesa), Google Calendar (calendario degli eventi), Google Maps (mappa nella pagina Contatti), Google Drive (cartella dei documenti) e video YouTube incorporati in modalità a privacy avanzata (youtube-nocookie.com). Calendario, mappa e video si caricano solo su richiesta dell'utente (sezione III). [Informativa](https://policies.google.com/privacy).
+- **Google LLC** – Google Forms (modulo per la lista d'attesa), Google Calendar (calendario degli eventi), Google Maps (mappa nella pagina Contatti), Google Drive (cartella dei documenti) e video YouTube incorporati in modalità a privacy avanzata (youtube-nocookie.com). Mappa e video si caricano solo su richiesta dell'utente (sezione III). [Informativa](https://policies.google.com/privacy).
 - **Vimeo, Inc.** – video incorporati nella pagina Media, caricati solo su richiesta dell'utente e con l'opzione «Do Not Track» del lettore. [Informativa](https://vimeo.com/privacy).
 
 Il codice e i contenuti del sito sono conservati in un repository pubblico su GitHub e non comprendono dati personali raccolti dagli utenti.
@@ -50,7 +50,7 @@ I fornitori sopra indicati hanno sede negli Stati Uniti. Il trasferimento dei da
 
 ### 2 - Contenuti di terze parti incorporati
 
-1. Alcune pagine incorporano contenuti ospitati da terzi: i video di YouTube (Google) e di Vimeo nella pagina Media, il calendario di Google Calendar nella pagina Calendario e la mappa di Google Maps nella pagina Contatti.
+1. Alcune pagine incorporano contenuti ospitati da terzi: i video di YouTube (Google) e di Vimeo nella pagina Media e la mappa di Google Maps nella pagina Contatti.
 
 2. Questi contenuti non vengono caricati all'apertura della pagina: al loro posto compare un avviso con un pulsante. Finché l'utente non preme il pulsante, al fornitore non viene inviata alcuna richiesta. La scelta vale per il singolo contenuto e per la sola visita in corso.
 
@@ -98,7 +98,7 @@ Resta ferma la possibilità di chiedere la cancellazione in qualsiasi momento.
 
 ### 4 - Calendario e documenti
 
-Il calendario mostra solo gli eventi pubblici del gruppo. I documenti sono consultabili in una cartella Google Drive collegata dal sito: l'accesso e il trattamento dei dati in quella cartella sono gestiti da Google.
+Il calendario mostra solo gli eventi pubblici del gruppo. L'elenco viene copiato una volta al giorno dal calendario pubblico di Google Calendar e pubblicato come testo nel sito: chi visita la pagina non si collega a Google. I link per aggiungere il calendario al proprio dispositivo o aprirlo su Google Calendar portano al servizio di Google, che ne gestisce i dati. I documenti sono consultabili in una cartella Google Drive collegata dal sito: l'accesso e il trattamento dei dati in quella cartella sono gestiti da Google.
 
 ### 5 - Finalità e conservazione
 
@@ -130,4 +130,4 @@ I dati sono utilizzati esclusivamente per le finalità sopra indicate e conserva
 
 2. Esso può essere soggetto a modifiche o aggiornamenti. Si invitano gli utenti a consultare periodicamente questa pagina.
 
-3. Il documento è stato aggiornato il 02/12/2026: rimosso Cloudflare dai fornitori, contenuti di terze parti caricati solo su richiesta dell'utente, contatto del titolare con l'indirizzo del gruppo.
+3. Il documento è stato aggiornato il 02/12/2026: rimosso Cloudflare dai fornitori, contenuti di terze parti caricati solo su richiesta dell'utente, calendario pubblicato come testo senza collegamento a Google, contatto del titolare con l'indirizzo del gruppo.

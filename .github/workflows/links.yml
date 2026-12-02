@@ -1,0 +1,41 @@
+# Controllo settimanale dei link rotti sul sito generato (dist/).
+# Se trova link rotti la run fallisce: GitHub avvisa via email l'account proprietario
+# e l'elenco è nel riepilogo della run (scheda Actions > Controllo link).
+# Facebook e Instagram sono esclusi perché bloccano i controlli automatici;
+# il dominio trecastagni1.it è escluso finché punta al vecchio sito (i link interni sono relativi e vengono controllati).
+
+name: Controllo link
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}/dist
+            --exclude facebook\.com
+            --exclude instagram\.com
+            --exclude share\.google
+            --exclude trecastagni1\.it
+            'dist/**/*.html'

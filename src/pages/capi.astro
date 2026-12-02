@@ -1,0 +1,82 @@
+---
+import { CALENDAR_ICS_URL, CALENDAR_WEB_URL, TIME_ZONE } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import { getUpcomingEvents, type CalendarEvent } from '../lib/calendar';
+
+const description = 'Il calendario pubblico degli eventi e delle attività del Gruppo Scout AGESCI Trecastagni 1.';
+const events = await getUpcomingEvents();
+
+const fmt = (e: CalendarEvent, options: Intl.DateTimeFormatOptions) =>
+	new Intl.DateTimeFormat('it-IT', { timeZone: e.allDay ? 'UTC' : TIME_ZONE, ...options });
+
+const monthOf = (e: CalendarEvent) => fmt(e, { month: 'long', year: 'numeric' }).format(e.start);
+const sameDay = (e: CalendarEvent) =>
+	fmt(e, { dateStyle: 'short' }).format(e.start) === fmt(e, { dateStyle: 'short' }).format(e.end);
+
+function when(e: CalendarEvent) {
+	if (!sameDay(e)) {
+		const day = fmt(e, { day: 'numeric' });
+		const month = fmt(e, { month: 'long' });
+		if (month.format(e.start) === month.format(e.end)) {
+			return `${day.format(e.start)}–${day.format(e.end)} ${month.format(e.end)}`;
+		}
+		return `${day.format(e.start)} ${month.format(e.start)} – ${day.format(e.end)} ${month.format(e.end)}`;
+	}
+	const day = fmt(e, { weekday: 'long', day: 'numeric', month: 'long' }).format(e.start);
+	if (e.allDay) return day;
+	return `${day}, ${fmt(e, { hour: '2-digit', minute: '2-digit' }).formatRange(e.start, e.end)}`;
+}
+
+const months = Map.groupBy(events, monthOf);
+---
+
+<Layout title="Calendario" description={description}>
+	<h1>Calendario</h1>
+	<div class="prose">
+		<p>Gli appuntamenti pubblici del gruppo nei prossimi dodici mesi. L'elenco si aggiorna ogni giorno.</p>
+
+		{events.length === 0 && <p>Al momento non ci sono eventi in programma.</p>}
+
+		{
+			[...months].map(([month, list]) => (
+				<section>
+					<h2 class="month">{month}</h2>
+					<ul class="events">
+						{list.map((e) => (
+							<li>
+								<time datetime={e.start.toISOString()}>{when(e)}</time>
+								<span>{e.title}</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+
+		<p>
+			Per averlo sul telefono o sul computer, aggiungi al tuo calendario questo indirizzo:
+			<a href={CALENDAR_ICS_URL}>calendario in formato iCal</a>. Oppure
+			<a href={CALENDAR_WEB_URL} rel="noopener" target="_blank">aprilo su Google Calendar</a>.
+		</p>
+	</div>
+</Layout>
+
+<style>
+	.month {
+		text-transform: capitalize;
+	}
+	.events {
+		list-style: none;
+		padding: 0;
+	}
+	.events li {
+		display: grid;
+		gap: 0.15rem;
+		padding: 0.6rem 0;
+		border-bottom: 1px solid var(--lavender-line);
+	}
+	.events time {
+		font-weight: 600;
+		color: var(--deep);
+	}
+</style>

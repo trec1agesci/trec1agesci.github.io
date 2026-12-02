@@ -3,6 +3,10 @@
 #   Non riparte se cambiano solo docs/ o i .md nella radice (README, ecc.).
 # - Push di un tag vX.Y.Z (es. v2026.10.22): build + pubblicazione, utile come rilascio.
 # - Avvio manuale dalla scheda Actions: build + pubblicazione del ref scelto (rollback a un tag).
+# - Pull request (es. Dependabot): solo build di controllo, nessuna pubblicazione.
+# - Ogni giorno alle 4:00 UTC: ricostruzione per pubblicare le news programmate e aggiornare il calendario.
+#   GitHub sospende i workflow programmati dopo 60 giorni senza attività nel repo: riattivarli da Actions.
+# Se il calendario Google non si scarica la build fallisce e resta online la versione precedente.
 # Se la build fallisce non si pubblica nulla: resta online la versione precedente.
 # Prerequisiti:
 #   Settings > Pages > Source = "GitHub Actions"
@@ -19,13 +23,20 @@ on:
     paths-ignore:
       - 'docs/**'
       - '*.md'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+  schedule:
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  # Le build delle PR hanno un gruppo proprio: non devono mettere in coda né annullare i deploy.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -53,6 +64,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

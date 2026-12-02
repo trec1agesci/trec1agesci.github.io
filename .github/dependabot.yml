@@ -1,0 +1,20 @@
+# Aggiornamenti settimanali delle dipendenze: una PR raggruppata per npm e una per le azioni GitHub.
+# Le PR non pubblicano nulla finché qualcuno non le unisce a main dopo che la build è verde.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

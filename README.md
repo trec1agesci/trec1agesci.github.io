@@ -8,6 +8,8 @@ Sorgenti del sito [www.trecastagni1.it](https://www.trecastagni1.it): un sito st
 
 - **Ogni push su `main` pubblica il sito** in circa 2–3 minuti (workflow [Build e deploy](.github/workflows/deploy.yml), scheda Actions).
 - Se la build fallisce non si pubblica nulla: online resta la versione precedente.
+- **Ogni notte** (alle 4:00 UTC) il sito si ricostruisce da solo: compaiono le news con data di oggi e si aggiorna il calendario in `/capi/`, copiato dal Google Calendar pubblico del gruppo. Se Google non risponde la build fallisce e riprova la notte dopo. GitHub sospende questo automatismo dopo 60 giorni senza modifiche al repository: in quel caso riattivarlo da Actions → Build e deploy.
+- **Controlli automatici**: il lunedì il workflow [Controllo link](.github/workflows/links.yml) cerca link rotti (se ne trova, GitHub manda un'email all'account del gruppo); Dependabot apre ogni settimana le PR di aggiornamento delle dipendenze, che vanno unite solo se la build della PR è verde.
 - Le modifiche solo a `docs/` o ai file `.md` nella radice (come questo README) non ripubblicano il sito.
 - **Versioni**: un tag `vAAAA.MM.GG` (per esempio `v2027.01.15`) segna una versione stabile e la pubblica.
 - **Tornare indietro**: scheda Actions → Build e deploy → Run workflow → scegliere il tag della versione buona.
@@ -34,7 +36,8 @@ Prima di fare push esegui sempre `npm run build`: un errore nel front matter di 
 | `src/content/pages/` | Pagine statiche (`/gruppo/`, `/media/`, privacy, …) |
 | `src/content.config.ts` | Campi ammessi nel front matter (schema) |
 | `src/consts.ts` | Titolo, email, social, voci di menu e categorie |
-| `src/pages/` | Rotte e pagine scritte in Astro (home, contatti, categorie, feed) |
+| `src/pages/` | Rotte e pagine scritte in Astro (home, contatti, calendario, categorie, feed) |
+| `src/lib/calendar.ts` | Lettura del calendario pubblico (iCal) per `/capi/` |
 | `src/layouts/Layout.astro` | Struttura comune, meta SEO e script dei contenuti di terzi |
 | `public/images/AAAA/MM/` | Immagini e allegati, serviti così come sono |
 | `astro.config.mjs` | Dominio, sitemap e redirect delle pagine dismesse |

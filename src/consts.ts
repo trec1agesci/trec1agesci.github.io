@@ -10,6 +10,11 @@ export const INSTAGRAM_HANDLE = '@agesci_trecastagni1';
 export const FACEBOOK_URL = 'https://www.facebook.com/groups/103474285593/';
 export const GOOGLE_LISTING_URL = 'https://share.google/0Ucq1eRDL5wxnh0YL';
 export const MAP_EMBED_URL = 'https://www.google.com/maps?q=AGESCI+Trecastagni+1&output=embed';
+// Indirizzo pubblico del calendario pubblico (mai l'«indirizzo segreto» iCal).
+export const CALENDAR_ICS_URL =
+	'https://calendar.google.com/calendar/ical/trec1agesci%40gmail.com/public/basic.ics';
+export const CALENDAR_WEB_URL =
+	'https://calendar.google.com/calendar/embed?src=trec1agesci%40gmail.com&ctz=Europe%2FRome';
 export const POSTS_PER_PAGE = 10;
 export const TIME_ZONE = 'Europe/Rome';
 
