@@ -15,6 +15,41 @@ Stato del repo di partenza: `main` @ `7c1602d`.
 
 Il go-live (M5) dipende dal DNS: è pianificato, ma parte solo quando il gestore ha fatto le modifiche.
 
+## Richieste al gestore del dominio (tracciate qui, eseguite dal gestore)
+
+| # | Richiesta | Record | Stato |
+| --- | --- | --- | --- |
+| G1 | Verifica del dominio su GitHub (account `trec1agesci`, `github.com/settings/pages`) | TXT `_github-pages-challenge-trec1agesci.trecastagni1.it` = `1c07abc3b42393554891567bc9e208` · da non rimuovere mai | Codice generato il 02/12/2026; invio rimandato a dopo M10, in un'unica richiesta con G2 |
+| G2 | Puntamento al nuovo sito, in una data concordata (giorno di M5) | `@`: 4 A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (facoltativi 4 AAAA `2606:50c0:8000::153` … `8003::153`); `www`: CNAME `trec1agesci.github.io`; rimuovere A/AAAA precedenti di `@` e `www`; se c'è un CAA, aggiungere `letsencrypt.org`. MX, SPF/DKIM e PEC invariati | Solo dopo G1 verificato |
+
+Il codice TXT non è un segreto: è pubblico in DNS per definizione.
+
+**Sequenza**
+
+Decisione del 02/12/2026: al gestore si scrive una volta sola, a sviluppo finito (dopo M10), chiedendo G1 e G2 nella stessa email ma in due tempi: il TXT subito, A e CNAME solo nella data che verrà confermata dopo la verifica.
+
+1. Il gestore crea il TXT (G1) e conferma. Si verifica la pubblicazione del record (`nslookup -type=TXT _github-pages-challenge-trec1agesci.trecastagni1.it`), poi **Verify** in `github.com/settings/pages`.
+2. Si concorda con il gestore la data di G2.
+3. Il giorno di G2, e non prima, si imposta `www.trecastagni1.it` (con `www`) in Settings → Pages **del repo** (M5). Se lo si imposta prima, `trec1agesci.github.io` reindirizza al vecchio WordPress e l'anteprima non è più raggiungibile (successo il 02/12/2026, rimosso subito).
+
+**Testo della richiesta (G1 + G2, da inviare dopo M10)**
+
+> Oggetto: trecastagni1.it – modifiche DNS per il nuovo sito
+>
+> Buongiorno, vi chiediamo due interventi sulla zona DNS di **trecastagni1.it**, in due momenti diversi.
+>
+> **1. Subito** – aggiungere un record TXT con nome `_github-pages-challenge-trec1agesci` (nome completo `_github-pages-challenge-trec1agesci.trecastagni1.it`) e valore `1c07abc3b42393554891567bc9e208`, TTL predefinito. Serve a dimostrare a GitHub che il dominio è del gruppo e **non va mai rimosso**. Il sito attuale non cambia. Vi chiediamo una conferma quando è attivo.
+>
+> **2. Solo nella data che vi confermeremo dopo il punto 1** – puntare il dominio al nuovo sito:
+> - radice `@`: quattro record A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (se possibile anche quattro AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`);
+> - `www`: CNAME verso `trec1agesci.github.io`;
+> - rimuovere i record A/AAAA precedenti di `@` e `www`; non usare l'inoltro/redirect del pannello sulla radice;
+> - se esiste un record CAA, aggiungere `letsencrypt.org`.
+>
+> In entrambi i momenti **non modificate** MX, SPF/DKIM e PEC: la posta deve continuare a funzionare. Vi chiediamo anche di confermarci che il pannello accetta più record A sulla radice.
+>
+> Grazie.
+
 ## Decisioni prese (02/12/2026)
 
 | # | Decisione | Scelta | Conseguenza |
@@ -41,7 +76,7 @@ Nessun codice: le fai tu dalle Settings.
 
 **Verifica**: ruleset Active; nell'environment compaiono `main` e `v*`; Settings → Password and authentication dell'account mostra la 2FA attiva.
 
-### M1 – Deploy automatico da `main` · 1 h
+### M1 – Deploy automatico da `main` · 1 h · fatto (`dff18ed`)
 
 File: `.github/workflows/deploy.yml`
 
@@ -54,7 +89,7 @@ Permessi invariati: `contents: read` globale, `pages: write` + `id-token: write`
 
 **Verifica**: `npm run build` in locale; dopo il tuo push, run verde in Actions e sito aggiornato su `*.github.io` (resta in `noindex`).
 
-### M2 – Redirect · 1 h
+### M2 – Redirect · 1 h · fatto (`6e3d48c`)
 
 File: `public/_redirects`, `public/_headers`, `astro.config.mjs`, `src/dismissed.mjs`, `src/pages/[slug].astro`
 
@@ -65,7 +100,9 @@ File: `public/_redirects`, `public/_headers`, `astro.config.mjs`, `src/dismissed
 
 **Verifica**: build verde; `dist/login-page/index.html` (e le altre 5) contiene il meta refresh verso `/iscrizione/`; le pagine dismesse non sono nella sitemap; `_redirects` e `_headers` non sono in `dist/`.
 
-### M3 – Privacy ed embed · 3 h (+ validazione esterna)
+### M3 – Privacy ed embed · 3 h (+ validazione esterna) · implementato il 02/12/2026, testi in attesa del referente privacy
+
+Scelte fatte durante lo step: nome del referente tecnico tolto da `privacy.md` (resta il ruolo, qualificato come «autorizzato» art. 29 GDPR / art. 2-quaterdecies Codice: **da confermare** con il referente privacy); nome del rappresentante legale mantenuto, sua Gmail sostituita con l'email del gruppo; script click-to-load accetta solo URL `https://` e costruisce l'avviso con `textContent` (nessun `innerHTML`). Senza JavaScript gli iframe restano vuoti: nessuna richiesta a terzi, ma nemmeno il contenuto.
 
 File: `src/layouts/Layout.astro`, `src/pages/contatti.astro`, `src/content/pages/{media,capi,privacy,informativa-sulla-privacy,uso-di-immagini}.md`
 
@@ -102,6 +139,7 @@ Parte quando il gestore ha creato i record e GitHub ha verificato il dominio.
 2. Variabile `SITE_ENV=production` → nuovo deploy → scompare il `noindex`.
 3. Search Console: proprietà del dominio, invio di `sitemap-index.xml`.
 4. Test dei vecchi URL: un campione di articoli `/AAAA/MM/slug/`, categorie, pagine dismesse, `/feed/`. Search Console segnalerà 404 sulle vecchie immagini `/wp-content/uploads/…`: sono attesi (D1).
+5. Tag `vAAAA.MM.GG` sul commit del go-live, come punto di ripristino (avvio manuale del workflow sul tag).
 
 ## Fase 2 – 1–3 mesi
 
@@ -146,13 +184,12 @@ Per ognuna faccio prima una breve proposta di dettaglio (rotte, campi, librerie)
 ## Ordine e dipendenze
 
 ```text
-M0 ──► M1 ──► M2 ──► M3 ──► M4 ──► [DNS dal gestore] ──► M5
+M0 ──► M1 ──► M2 ──► M3 ──► M4 ──► M6 ──► M7 ──► M8 ──► M9 ──► M10 ──► [G1 + G2 dal gestore] ──► M5
                       │
                       └─ validazione referente privacy (bloccante per M5)
-M5 ──► M6 ──► M7 ──► M8 ──► M9 ──► M10
 ```
 
-M2, M3 e M4 non dipendono tra loro e si possono riordinare. M1 deve venire prima, così ogni milestone successiva si vede pubblicata su `*.github.io`.
+Ordine deciso il 02/12/2026: tutto lo sviluppo prima, gestore e go-live alla fine. Nessuna milestone tra M6 e M10 richiede il dominio: si lavora e si prova su `trec1agesci.github.io` (in `noindex`). M1 deve venire prima di tutto, così ogni milestone successiva si vede pubblicata sull'anteprima.
 
 ## Rischi trasversali
 

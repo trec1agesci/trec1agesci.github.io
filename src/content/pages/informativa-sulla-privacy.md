@@ -4,7 +4,7 @@ description: "Informativa AGESCI sul trattamento dei dati personali ai sensi del
 date: "2024-10-02T14:43:24.000Z"
 ---
 
-> **Nota del Gruppo.** Il testo che segue è l’informativa AGESCI per i soci. Per i dati trattati attraverso questo sito (dati di navigazione, statistiche, contenuti di terze parti, modulo della lista d’attesa su Google Forms e fornitori coinvolti) vale la [Privacy policy del sito](/privacy/).
+> **Nota del Gruppo.** Il testo che segue è l’informativa AGESCI per i soci. Per i dati trattati attraverso questo sito (dati di navigazione, contenuti di terze parti, modulo della lista d’attesa su Google Forms e fornitori coinvolti) vale la [Privacy policy del sito](/privacy/).
 
 **Oggetto: Informativa ai sensi dell’art. 13 del Regolamento Europeo n. 2016/679**
 

@@ -22,22 +22,19 @@ date: "2019-10-15T10:37:01.000Z"
 
 1. Il titolare del trattamento è la persona fisica o giuridica, l'autorità pubblica, il servizio o altro organismo che, singolarmente o insieme ad altri, determina le finalità e i mezzi del trattamento di dati personali.
 
-2. Relativamente al presente sito web il titolare del trattamento è il Gruppo AGESCI Trecastagni 1, nella persona del suo rappresentante legale Lorenzo La Placa. Per ogni chiarimento o per l'esercizio dei diritti l'utente può scrivere a: lorenzo.laplaca@gmail.com.
+2. Relativamente al presente sito web il titolare del trattamento è il Gruppo AGESCI Trecastagni 1, nella persona del suo rappresentante legale Lorenzo La Placa. Per ogni chiarimento o per l'esercizio dei diritti l'utente può scrivere a: trecastagni1@sicilia.agesci.it.
 
-### 2 - Responsabile del trattamento
+### 2 - Gestione tecnica del sito
 
-1. Il responsabile del trattamento è la persona fisica o giuridica, l'autorità pubblica, il servizio o altro organismo che tratta dati personali per conto del titolare.
-
-2. Ai sensi dell'art. 28 del Regolamento UE n. 2016/679, su nomina del titolare, il responsabile del trattamento dei dati del sito è: Claudio Faro.
+1. La gestione tecnica del sito è affidata a un referente tecnico del gruppo, autorizzato dal titolare a trattare i dati necessari a questo compito ai sensi dell'art. 29 del Regolamento UE n. 2016/679 e dell'art. 2-quaterdecies del D.Lgs. 196/2003.
 
 ### 3 - Fornitori di servizi
 
 Per il funzionamento del sito il titolare si avvale dei seguenti fornitori, che possono trattare dati personali degli utenti per conto del titolare o come titolari autonomi, secondo le proprie informative:
 
 - **GitHub, Inc. (Microsoft)** – hosting delle pagine tramite GitHub Pages e conservazione del codice e dei contenuti del sito. [Informativa](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **Cloudflare, Inc.** – DNS, protezione e rete di distribuzione del sito (proxy), regole di reindirizzamento e statistiche aggregate (Cloudflare Web Analytics). [Informativa](https://www.cloudflare.com/privacypolicy/).
-- **Google LLC** – Google Forms (modulo per la lista d'attesa), Google Calendar (calendario degli eventi), Google Maps (mappa nella pagina Contatti), Google Drive (cartella dei documenti) e video YouTube incorporati. [Informativa](https://policies.google.com/privacy).
-- **Vimeo, Inc.** – video incorporati nella pagina Media. [Informativa](https://vimeo.com/privacy).
+- **Google LLC** – Google Forms (modulo per la lista d'attesa), Google Calendar (calendario degli eventi), Google Maps (mappa nella pagina Contatti), Google Drive (cartella dei documenti) e video YouTube incorporati in modalità a privacy avanzata (youtube-nocookie.com). Calendario, mappa e video si caricano solo su richiesta dell'utente (sezione III). [Informativa](https://policies.google.com/privacy).
+- **Vimeo, Inc.** – video incorporati nella pagina Media, caricati solo su richiesta dell'utente e con l'opzione «Do Not Track» del lettore. [Informativa](https://vimeo.com/privacy).
 
 Il codice e i contenuti del sito sono conservati in un repository pubblico su GitHub e non comprendono dati personali raccolti dagli utenti.
 
@@ -49,15 +46,17 @@ I fornitori sopra indicati hanno sede negli Stati Uniti. Il trasferimento dei da
 
 1. Il sito è composto da pagine statiche: non prevede registrazione, login né area riservata e non utilizza cookie propri per la navigazione.
 
-2. Le statistiche di visita sono rilevate con Cloudflare Web Analytics, che misura in forma aggregata le visite senza usare cookie e senza creare profili degli utenti o seguirli su altri siti.
+2. Il sito non utilizza strumenti di statistica o di analisi delle visite.
 
 ### 2 - Contenuti di terze parti incorporati
 
-1. Alcune pagine incorporano contenuti ospitati da terzi: i video di YouTube (Google) e di Vimeo, nella pagina Media e in alcuni articoli, il calendario di Google Calendar nella pagina Calendario e la mappa di Google Maps nella pagina Contatti.
+1. Alcune pagine incorporano contenuti ospitati da terzi: i video di YouTube (Google) e di Vimeo nella pagina Media, il calendario di Google Calendar nella pagina Calendario e la mappa di Google Maps nella pagina Contatti.
 
-2. Quando la pagina è caricata, il fornitore del contenuto può ricevere l'indirizzo IP dell'utente e informazioni sul dispositivo e impostare propri cookie, anche di profilazione, che il titolare non controlla. L'uso di questi cookie è regolato dalle informative dei fornitori indicate sopra.
+2. Questi contenuti non vengono caricati all'apertura della pagina: al loro posto compare un avviso con un pulsante. Finché l'utente non preme il pulsante, al fornitore non viene inviata alcuna richiesta. La scelta vale per il singolo contenuto e per la sola visita in corso.
 
-3. L'utente può gestire o cancellare i cookie dalle impostazioni del proprio browser; la disattivazione può impedire la visualizzazione di alcuni contenuti incorporati.
+3. Se l'utente sceglie di caricare il contenuto, il fornitore può ricevere l'indirizzo IP e informazioni sul dispositivo e impostare propri cookie, anche di profilazione, che il titolare non controlla. L'uso di questi cookie è regolato dalle informative dei fornitori indicate sopra. In alternativa, l'utente può consultare il contenuto direttamente sul sito del fornitore.
+
+4. L'utente può gestire o cancellare i cookie dalle impostazioni del proprio browser; la disattivazione può impedire la visualizzazione di alcuni contenuti incorporati.
 
 ### 3 - Supporto nella configurazione del proprio browser
 
@@ -73,7 +72,7 @@ Per ulteriori informazioni e supporto è possibile visitare la pagina di aiuto s
 
 1. Come tutti i siti web, anche questo è servito attraverso sistemi che registrano automaticamente alcune informazioni sulle visite: indirizzo IP, tipo di browser e parametri del dispositivo, data e orario di visita, pagina visitata e di provenienza.
 
-2. Queste informazioni sono trattate da GitHub, in qualità di fornitore del servizio di hosting, e da Cloudflare, in qualità di fornitore dei servizi di DNS e protezione del sito, in forma automatizzata e solo per verificare il corretto funzionamento del sito e per motivi di sicurezza (per esempio, bloccare attività dannose). Il trattamento si basa sul legittimo interesse del titolare. Tali dati non sono utilizzati per identificare o profilare l'utente.
+2. Queste informazioni sono trattate da GitHub, in qualità di fornitore del servizio di hosting, in forma automatizzata e solo per verificare il corretto funzionamento del sito e per motivi di sicurezza (per esempio, bloccare attività dannose). Il trattamento si basa sul legittimo interesse del titolare. Tali dati non sono utilizzati per identificare o profilare l'utente.
 
 ### 2 - Lista d'attesa (modulo Iscrizione)
 
@@ -113,7 +112,7 @@ I dati sono utilizzati esclusivamente per le finalità sopra indicate e conserva
 - opporsi al trattamento per motivi legati alla propria situazione particolare (art. 21);
 - ricevere i dati in un formato strutturato e leggibile da dispositivo automatico e trasmetterli ad altro titolare (art. 20).
 
-2. Le richieste possono essere rivolte al titolare del trattamento, senza formalità, scrivendo a lorenzo.laplaca@gmail.com, oppure usando il modello messo a disposizione dal Garante per la protezione dei dati personali.
+2. Le richieste possono essere rivolte al titolare del trattamento, senza formalità, scrivendo a trecastagni1@sicilia.agesci.it, oppure usando il modello messo a disposizione dal Garante per la protezione dei dati personali.
 
 3. Quando il trattamento si basa sul consenso, l'utente può revocarlo in qualsiasi momento, senza pregiudicare la liceità del trattamento basata sul consenso prestato prima della revoca.
 
@@ -131,4 +130,4 @@ I dati sono utilizzati esclusivamente per le finalità sopra indicate e conserva
 
 2. Esso può essere soggetto a modifiche o aggiornamenti. Si invitano gli utenti a consultare periodicamente questa pagina.
 
-3. Il documento è stato aggiornato il 21/10/2026 a seguito del rifacimento del sito e del cambio dei fornitori di servizi.
+3. Il documento è stato aggiornato il 02/12/2026: rimosso Cloudflare dai fornitori, contenuti di terze parti caricati solo su richiesta dell'utente, contatto del titolare con l'indirizzo del gruppo.
