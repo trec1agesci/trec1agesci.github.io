@@ -100,7 +100,7 @@ File: `public/_redirects`, `public/_headers`, `astro.config.mjs`, `src/dismissed
 
 **Verifica**: build verde; `dist/login-page/index.html` (e le altre 5) contiene il meta refresh verso `/iscrizione/`; le pagine dismesse non sono nella sitemap; `_redirects` e `_headers` non sono in `dist/`.
 
-### M3 – Privacy ed embed · 3 h (+ validazione esterna) · implementato il 02/12/2026, testi in attesa del referente privacy
+### M3 – Privacy ed embed · 3 h (+ validazione esterna) · fatto; testi validati il 02/12/2026
 
 Scelte fatte durante lo step: nome del referente tecnico tolto da `privacy.md` (resta il ruolo, qualificato come «autorizzato» art. 29 GDPR / art. 2-quaterdecies Codice: **da confermare** con il referente privacy); nome del rappresentante legale mantenuto, sua Gmail sostituita con l'email del gruppo; script click-to-load accetta solo URL `https://` e costruisce l'avviso con `textContent` (nessun `innerHTML`). Senza JavaScript gli iframe restano vuoti: nessuna richiesta a terzi, ma nemmeno il contenuto.
 
@@ -111,7 +111,7 @@ File: `src/layouts/Layout.astro`, `src/pages/contatti.astro`, `src/content/pages
 3. `privacy.md`: togliere Cloudflare (3 punti, compresa la Web Analytics: nel codice non c'è nessuno script di analytics, va solo corretto il testo); contatto del titolare = `CONTACT_EMAIL` del gruppo al posto della Gmail personale; fornitori aggiornati (GitHub, Google, YouTube/Vimeo dopo il clic) e trasferimenti extra-UE.
 4. Rilettura di `informativa-sulla-privacy.md` e `uso-di-immagini.md` per coerenza.
 
-I testi del punto 3 sono una **bozza**: prima di pubblicarli serve la validazione del referente privacy Agesci / DPO. Questo piano non la sostituisce.
+I testi del punto 3 erano una bozza: **validati dall'utente il 02/12/2026**, compresa la qualifica art. 29 del referente tecnico. Se la validazione formale spetta a un referente privacy o DPO diverso, la sua approvazione va conservata agli atti del gruppo: questo piano non la sostituisce.
 
 **Verifica**: build verde; in `npm run preview`, DevTools → Network: nessuna richiesta a Google/YouTube/Vimeo prima del clic su `/contatti/`, `/media/`, `/capi/`; dopo il clic il contenuto si carica.
 
@@ -163,7 +163,7 @@ Decisioni del 02/12/2026:
 - Alternativa scartata dall'utente dopo la prova: form `/scrivi/` con token GitHub condiviso (progettata, non realizzata).
 - Rischio accettato: l'app ha permesso di scrittura su contenuti e Actions; l'editor rich-text scarta script e iframe, ma un autore può comunque modificare qualsiasi file di contenuto. Gli autori sono capi abilitati uno per uno.
 
-**Prima di abilitare altri capi: valutazione del referente privacy.** Punti da sottoporre (fonti: [privacy](https://pagescms.org/privacy), [termini](https://pagescms.org/terms/), [documentazione](https://pagescms.org/docs/)):
+**Ok all'uso di Pages CMS dato dall'utente il 02/12/2026**, dopo aver letto i punti seguenti; si possono abilitare gli altri capi. Punti da sottoporre (fonti: [privacy](https://pagescms.org/privacy), [termini](https://pagescms.org/terms/), [documentazione](https://pagescms.org/docs/)):
 1. Titolare del servizio con sede a Singapore; paese e fornitore dei server non indicati: trasferimento extra-UE senza garanzie documentate (artt. 44–49 GDPR).
 2. Nessun accordo di trattamento dati (art. 28) né sezione GDPR; contatto unico `contact@pagescms.org`; conservazione «per il tempo necessario», senza termini.
 3. Dati trattati: email e nome di chi accede, dati di navigazione, cookie; copia in cache dei contenuti del sito (pubblici).
@@ -210,7 +210,7 @@ Piano originale:
 ```text
 M0 ──► M1 ──► M2 ──► M3 ──► M4 ──► M6 ──► M7 ──► M8 ──► M9 ──► M10 ──► [G1 + G2 dal gestore] ──► M5
                       │
-                      └─ validazione referente privacy (bloccante per M5)
+                      └─ validazione privacy: fatta il 02/12/2026
 ```
 
 Ordine deciso il 02/12/2026: tutto lo sviluppo prima, gestore e go-live alla fine. Nessuna milestone tra M6 e M10 richiede il dominio: si lavora e si prova su `trec1agesci.github.io` (in `noindex`). M1 deve venire prima di tutto, così ogni milestone successiva si vede pubblicata sull'anteprima.
@@ -226,3 +226,10 @@ Ordine deciso il 02/12/2026: tutto lo sviluppo prima, gestore e go-live alla fin
 | HTML/script inseriti dai contenuti | CWE-79 | Autori fidati e dichiarati; output iCal sempre escapato |
 | Servizio terzo con scrittura sul repo (Pages CMS) | CWE-284 | Accordo di trattamento verificato prima, accessi rivisti a ogni anno scout; piano B Sveltia |
 | Feed servito come `text/html` | — | Accettato; da rivedere se un lettore RSS lo rifiuta |
+
+## Decisioni fuori codice del 02/12/2026
+
+- **Privacy**: bozza di `privacy.md` validata dall'utente; ok a Pages CMS.
+- **Foto e video**: nessun controllo aggiuntivo della CoCa richiesto dall'utente sui media pubblicati.
+- **Dati sanitari**: non passano dal sito. Il gruppo userà un nuovo modulo PDF compilabile, consegnato firmato al gruppo. Resta da gestire, prima di spegnere WordPress, la cancellazione dei dati sanitari raccolti dal vecchio modulo «Registrazione Associato» (vedi [piano di migrazione](piano-migrazione.md)).
+- **Autore Git** di questo repository: `Trec1` con l'email noreply dell'account `trec1agesci` (configurazione locale, dal commit successivo a `a103889`).
