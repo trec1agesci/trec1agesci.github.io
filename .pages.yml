@@ -1,0 +1,52 @@
+media:
+  input: public/images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, pdf]
+
+content:
+  - name: posts
+    label: News
+    type: collection
+    path: src/content/posts
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: date
+        label: Data di pubblicazione
+        description: Con una data futura la news compare solo da quel giorno.
+        type: date
+        required: true
+        options:
+          time: true
+      - name: description
+        label: Descrizione breve
+        description: Facoltativa, massimo 160 caratteri. Compare su Google e sui social.
+        type: string
+        options:
+          maxlength: 160
+      - name: draft
+        label: Bozza (non pubblicare)
+        type: boolean
+        default: false
+      - name: categories
+        label: Categorie
+        type: select
+        required: true
+        default: [news]
+        options:
+          multiple: true
+          values:
+            - { value: news, label: News }
+            - { value: branco, label: Branco }
+            - { value: reparto, label: Reparto }
+            - { value: clan, label: Clan }
+      - name: coverImage
+        label: Immagine di copertina
+        description: Mai minori riconoscibili senza liberatoria per il web.
+        type: image
+      - name: body
+        label: Testo
+        type: rich-text
