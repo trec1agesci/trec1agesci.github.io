@@ -18,7 +18,7 @@ Chi ha accesso a cosa, per ruolo. **Qui non si scrivono mai nomi, password, codi
 | Pages CMS ([app.pagescms.org](https://app.pagescms.org)) | Scrivere le news senza toccare il codice | App GitHub installata sull'account `trec1agesci`, solo su questo repository | Capi autori, entrando con il proprio account GitHub collaboratore |
 | Google Calendar pubblico del gruppo | Eventi mostrati in `/capi/` (il sito lo copia ogni notte) | Account Google del gruppo | Chi gestisce il calendario del gruppo |
 | Cartella Google Drive «Documenti» | Documenti pubblici linkati dal menu | Account Google del gruppo | Capi Gruppo e chi la aggiorna. Deve contenere **solo** documenti pubblici |
-| Dominio `trecastagni1.it` | Indirizzo del sito e email | Gestore del dominio (contatto nel gestore di password) | Capi Gruppo; record DNS descritti nel [piano](piano-esecuzione-evolutiva.md#richieste-al-gestore-del-dominio) |
+| Dominio `trecastagni1.it` | Indirizzo del sito e email | Gestore del dominio (contatto nel gestore di password) | Capi Gruppo; record DNS descritti in [dominio e go-live](dominio.md) |
 
 ## Ruoli
 

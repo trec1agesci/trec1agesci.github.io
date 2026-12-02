@@ -42,7 +42,7 @@ Prima di fare push esegui sempre `npm run build`: un errore nel front matter di 
 | `public/images/AAAA/MM/` | Immagini e allegati. Dopo ogni build le immagini sopra 1 MB vengono ridotte e private dei metadati EXIF nella sola versione pubblicata |
 | `scripts/optimize-images.mjs` | L'ottimizzazione delle immagini; si può lanciare anche a mano su `public/images` per alleggerire il repository |
 | `astro.config.mjs` | Dominio, sitemap e redirect delle pagine dismesse |
-| `docs/` | Piani e documentazione di progetto |
+| `docs/` | Guide per capi e referente tecnico |
 
 **Rinominare un file in `src/content/posts/` cambia il suo indirizzo** e rompe i link esistenti.
 
@@ -110,9 +110,7 @@ Né in un file, né in un commit, né in una issue o pull request, né in una bo
 - [Account e accessi](docs/account-e-accessi.md): chi ha accesso a cosa, per ruolo.
 - [Passaggio di consegne](docs/passaggio-consegne.md): per il referente tecnico che arriva o lascia, con i problemi frequenti.
 - [Checklist annuale](docs/checklist-annuale.md): controlli di settembre.
-- [Piano di esecuzione dell'evolutiva](docs/piano-esecuzione-evolutiva.md): stato dei lavori, decisioni, richieste al gestore del dominio.
-- [Validazione del piano e roadmap](docs/Sito%20AGESCI%20Trecastagni%201%20%E2%80%93%20Validazione%20del%20piano%20e%20roadmap.md): analisi e raccomandazioni (02/12/2026).
-- [Piano di migrazione da WordPress](docs/piano-migrazione.md): documento storico (21/10/2026).
+- [Dominio e go-live](docs/dominio.md): record DNS, email al gestore del dominio, passaggio dal vecchio WordPress.
 
 ## Licenza
 
