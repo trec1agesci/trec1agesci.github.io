@@ -22,7 +22,8 @@ export const formatDate = (date: Date) =>
 	new Intl.DateTimeFormat('it-IT', { timeZone: TIME_ZONE, dateStyle: 'long' }).format(date);
 
 export async function getPosts(): Promise<Post[]> {
-	const posts = await getCollection('posts');
+	const now = new Date();
+	const posts = await getCollection('posts', ({ data }) => !data.draft && data.date <= now);
 	return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
@@ -31,7 +32,8 @@ export function postsInCategory(posts: Post[], slug: string) {
 	const slugs = CATEGORIES.filter((c) => parent && c.path.startsWith(`${parent.path}/`)).map(
 		(c) => c.slug,
 	);
-	return posts.filter((p) => [slug, ...slugs].some((s) => p.data.categories.includes(s)));
+	const wanted: string[] = [slug, ...slugs];
+	return posts.filter((p) => p.data.categories.some((c) => wanted.includes(c)));
 }
 
 export const categoryUrl = (path: string) => `/category/${path}/`;
@@ -48,6 +50,7 @@ export function paginate<T>(items: T[], page: number) {
 }
 
 export function excerpt(post: Post, max = 160) {
+	if (post.data.description) return post.data.description;
 	const text = (post.body ?? '')
 		.replace(/<[^>]*>/g, ' ')
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')

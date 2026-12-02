@@ -48,6 +48,8 @@ Prima di fare push esegui sempre `npm run build`: un errore nel front matter di 
 ---
 title: "Uscita di apertura 2026"
 date: "2026-10-04T09:00:00.000Z"
+description: "Due giorni al campo base per iniziare l'anno."
+draft: false
 categories:
   - "news"
   - "reparto"
@@ -57,7 +59,9 @@ coverImage: "/images/2026/10/apertura.jpg"
 Testo in Markdown.
 ```
 
-- `categories`: `news`, più eventualmente `branco`, `reparto` o `clan`.
+- `categories`: `news`, più eventualmente `branco`, `reparto` o `clan`. Qualsiasi altro valore blocca la build (l'elenco è `CATEGORIES` in `src/consts.ts`).
+- `description` è facoltativa (massimo 160 caratteri): compare nei risultati di ricerca, nei social e nel feed. Se manca si usa l'inizio del testo.
+- `draft: true` tiene la news fuori dal sito. Una news con `date` futura compare solo dopo quella data, alla prima pubblicazione successiva.
 - `coverImage` è facoltativa e deve iniziare con `/`; il file va messo in `public/` allo stesso percorso.
 - Foto possibilmente sotto 1 MB, mai minori riconoscibili senza liberatoria per il web.
 

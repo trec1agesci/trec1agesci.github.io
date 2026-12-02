@@ -147,15 +147,18 @@ Parte quando il gestore ha creato i record e GitHub ha verificato il dominio.
 
 Per ognuna faccio prima una breve proposta di dettaglio (rotte, campi, librerie) da approvare.
 
-### M6 – Collezioni `eventi` e `documenti` · 4 h
+### M6 – Collezioni `eventi` e `documenti` · 4 h · **fatto (solo news)**
 
-- `src/content.config.ts`: schema come §8 della roadmap; su `posts` aggiungere `description` (max 160) e `draft`. `categories` diventa un enum solo dopo aver controllato i valori presenti nei 32 articoli.
-- Da decidere nello step: rotte e menu (oggi «Documenti» punta a Drive), e se gli eventi servono ancora una volta fatto il calendario iCal (M8).
+Decisioni del 02/12/2026:
+- **Nessuna collezione `eventi`**: gli eventi restano su Google Calendar e arrivano sul sito con M8 (pagina `/capi/`); si evita il doppio inserimento.
+- **Nessuna collezione `documenti`**: la voce «Documenti» resta sulla cartella Google Drive, che è la cartella dedicata ai soli documenti pubblici e si gestisce da PC. I PDF già nel sito (regolamento assemblea 2023, bilancio 2022/23, comunicazione genitori 2020/21) sono anche lì.
+- **News** (`src/content.config.ts`, `src/lib/posts.ts`): `categories` accetta solo i valori di `CATEGORIES` (verificati: news 31, branco 10, reparto 10, clan 8); `description` facoltativa (max 160) usata per meta, feed ed elenchi al posto dell'estratto; `draft: true` e date future escluse in `getPosts()`, unico punto di lettura.
+- Verificato: build verde; bozza e news futura assenti da `dist/`; descrizione presente in meta, feed, home e categoria; una categoria sbagliata blocca la build con messaggio esplicito.
 
 ### M7 – Pages CMS · 4 h
 
 - Prerequisiti esterni: verifica di sede e accordo di trattamento di Pages CMS (referente privacy); installazione dell'app GitHub sull'organizzazione (owner).
-- `.pages.yml` per `posts`, `eventi`, `documenti`; media in `public/uploads/AAAA/`.
+- `.pages.yml` per `posts` (campi `description`, `draft`, `categories` a scelta multipla dai 4 valori ammessi); media in `public/uploads/AAAA/`.
 - Prova con 2 news reali scritte da 2 capi.
 - Rischio da accettare: l'app ha permesso di scrittura sul repo e il Markdown accetta HTML grezzo, quindi chi scrive dal CMS può inserire script. Gli autori sono fidati, ma va scritto in `README`.
 
