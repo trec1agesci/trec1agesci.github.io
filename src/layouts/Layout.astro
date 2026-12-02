@@ -142,6 +142,32 @@ const external = (l: NavLink) =>
 				const open = sidebar.classList.toggle('open');
 				toggle.setAttribute('aria-expanded', String(open));
 			});
+
+			// Contenuti di terzi caricati solo su richiesta: fino al clic nessuna richiesta parte verso il fornitore.
+			document.querySelectorAll('iframe[data-src]').forEach((frame) => {
+				const src = frame.dataset.src;
+				if (!src.startsWith('https://')) return;
+				const provider = frame.dataset.provider || 'un servizio esterno';
+				const box = document.createElement('div');
+				box.className = 'embed-consent';
+				const text = document.createElement('p');
+				text.textContent = `Questo contenuto è fornito da ${provider}. Caricandolo, ${provider} riceverà il tuo indirizzo IP e potrà impostare propri cookie. Dettagli nella `;
+				const policy = document.createElement('a');
+				policy.href = '/privacy/';
+				policy.textContent = 'privacy policy';
+				text.append(policy, '.');
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.className = 'btn';
+				button.textContent = `Carica il contenuto di ${provider}`;
+				button.addEventListener('click', () => {
+					frame.src = src;
+					box.replaceWith(frame);
+					frame.focus();
+				});
+				box.append(text, button);
+				frame.replaceWith(box);
+			});
 		</script>
 	</body>
 </html>
@@ -196,6 +222,22 @@ const external = (l: NavLink) =>
 	iframe {
 		max-width: 100%;
 		border: 0;
+	}
+	.embed-consent {
+		margin: 1rem 0;
+		padding: 1.25rem;
+		background: var(--lavender);
+		border: 1px solid var(--lavender-line);
+		border-radius: 6px;
+	}
+	.embed-consent p {
+		margin: 0 0 0.9rem;
+	}
+	.embed-consent .btn {
+		font: inherit;
+		font-weight: 600;
+		border: 0;
+		cursor: pointer;
 	}
 	.sr-only {
 		position: absolute;
