@@ -1,11 +1,14 @@
 # Pubblica il sito Astro su GitHub Pages.
-# - Ogni push su main: solo build di controllo (nessuna pubblicazione).
-# - Push di un tag vX.Y.Z (es. v2026.10.22): build + pubblicazione.
-# - Avvio manuale dalla scheda Actions: build + pubblicazione del ref scelto.
+# - Ogni push su main (anche dal CMS): build + pubblicazione.
+#   Non riparte se cambiano solo docs/ o i .md nella radice (README, ecc.).
+# - Push di un tag vX.Y.Z (es. v2026.10.22): build + pubblicazione, utile come rilascio.
+# - Avvio manuale dalla scheda Actions: build + pubblicazione del ref scelto (rollback a un tag).
+# Se la build fallisce non si pubblica nulla: resta online la versione precedente.
 # Prerequisiti:
 #   Settings > Pages > Source = "GitHub Actions"
 #   Settings > Environments > github-pages > Deployment branches and tags:
-#     aggiungere la regola per i tag "v*" (altrimenti il deploy da tag viene rifiutato)
+#     consentire il branch "main" e i tag "v*" (altrimenti il deploy viene rifiutato)
+# Le azioni sono fissate all'hash del commit: per aggiornarle cambiare hash e versione nel commento insieme.
 
 name: Build e deploy
 
@@ -13,6 +16,9 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
   workflow_dispatch:
 
 permissions:
@@ -26,9 +32,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -41,13 +47,11 @@ jobs:
         env:
           SITE_ENV: ${{ vars.SITE_ENV || 'test' }}
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
 
   deploy:
-    # Pubblica solo da tag o da avvio manuale, mai da un semplice push su main
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -58,4 +62,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
