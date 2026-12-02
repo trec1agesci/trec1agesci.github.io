@@ -35,6 +35,8 @@ const lastModified = (url) => {
 export default defineConfig({
 	site,
 	trailingSlash: 'always',
+	// GitHub Pages non supporta i 301: in output statico Astro genera pagine con meta refresh.
+	redirects: Object.fromEntries(DISMISSED_PAGES.map((slug) => [`/${slug}/`, '/iscrizione/'])),
 	integrations: [
 		sitemap({
 			filter: (page) => !dismissedUrls.has(page),
