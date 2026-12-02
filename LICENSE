@@ -1,0 +1,38 @@
+MIT License
+
+Copyright (c) 2026 Gruppo AGESCI Trecastagni 1
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Contenuti esclusi dalla licenza MIT
+
+La licenza MIT riguarda solo il codice del sito (file .astro, .ts, .mjs, .js,
+.css, configurazioni e workflow). Sono esclusi, e restano di proprietà del
+Gruppo AGESCI Trecastagni 1 con tutti i diritti riservati:
+
+- i testi di news e pagine (src/content/);
+- i loghi, le foto, i video e gli altri file in public/images/.
+
+I marchi e i loghi AGESCI appartengono all'AGESCI – Associazione Guide e
+Scouts Cattolici Italiani. Le icone dei social provengono da Simple Icons
+(CC0 1.0); i relativi marchi appartengono ai rispettivi titolari.
+
+Per riutilizzare questi contenuti scrivere a trecastagni1@sicilia.agesci.it.

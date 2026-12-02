@@ -115,7 +115,9 @@ I testi del punto 3 sono una **bozza**: prima di pubblicarli serve la validazion
 
 **Verifica**: build verde; in `npm run preview`, DevTools → Network: nessuna richiesta a Google/YouTube/Vimeo prima del clic su `/contatti/`, `/media/`, `/capi/`; dopo il clic il contenuto si carica.
 
-### M4 – README, LICENSE, piano in Markdown · 2 h
+### M4 – README, LICENSE, piano in Markdown · 2 h · implementato il 02/12/2026
+
+Scelte fatte durante lo step: README per chi mantiene il sito (pubblicazione, sviluppo locale, struttura, come scrivere una news, iframe con `data-src`, accessi per ruolo, cosa non va mai nel repo); LICENSE MIT con sezione che esclude testi e media; `docs/piano-migrazione.md` convertito fedelmente, con nota «documento storico» in testa e senza la firma nominativa. Il .docx è stato rimosso su richiesta dell'utente (resta nella cronologia Git). Nota: `LICENSE` non è un `.md`, quindi un push che lo modifica ripubblica il sito (innocuo).
 
 1. `README.md`: cos'è il sito, come si sviluppa in locale, come si pubblica (push su `main`, tag per il rollback), chi sono gli owner (ruoli, non nomi), «cosa non va mai nel repo» (dalla §5 della roadmap).
 2. `LICENSE`: MIT per il codice, con una nota che testi, loghi e foto restano «tutti i diritti riservati» al gruppo.
