@@ -188,7 +188,16 @@ Piano originale:
 3. Calendario da iCal **pubblico** del calendario del gruppo: script in `scripts/` eseguito prima della build, che genera l'HTML statico in `/capi/` (stesso URL di oggi) al posto dell'iframe. URL iCal in una variabile del repo, mai l'«indirizzo segreto». Testi degli eventi sempre escapati (nessun `set:html`). Da decidere nello step: libreria per le ricorrenze (`node-ical` o simile) e cosa mostrare se il download fallisce.
 4. Ricostruzione giornaliera via cron (eventi e news con data futura). Nei repo pubblici il cron si disattiva dopo 60 giorni senza attività: va in checklist annuale.
 
-### M9 – Alleggerire i media · 3 h
+### M9 – Alleggerire i media · 3 h · **fatto**
+
+Realizzato il 02/12/2026 (decisioni utente: cancellare i file non usati, resto approvato):
+- Cancellati 141 file di `public/images` che nessuna pagina usa (91 MB, tra cui il video da 38,5 MB e 4 foto con blocco GPS nell'EXIF). Restano nella cronologia Git. `public/images` passa da 108 a 12 MB, il sito pubblicato a 13 MB.
+- `scripts/optimize-images.mjs` (sharp, dipendenza esplicita): JPG/PNG/WebP sopra 1 MB ridotti a 1920 px (PNG grandi a tavolozza), EXIF rimosso, stesso nome di file. Eseguito una volta su `public/images` (13 file; nessuna immagine con EXIF né sopra 1 MB) e a ogni build su `dist/images`, così anche le foto caricate dal CMS escono leggere senza toccare il repository.
+- Guida per i capi: togliere la posizione dalle foto prima di caricarle (nel repository resta l'originale).
+- Niente `astro:assets`: richiede immagini in `src/`, mentre il CMS carica in `public/` (YAGNI).
+- Cronologia Git invariata (~107 MB): riscriverla resta una decisione separata dell'utente.
+
+Piano originale:
 
 - JPG sopra 1 MB ridimensionati con uno script una tantum (non entra nella build).
 - Video da 40 MB su YouTube/Vimeo (dopo il controllo liberatorie) e tolto dal repo.

@@ -36,7 +36,8 @@ Se salvi più volte di seguito conta l'ultimo salvataggio. Se dopo 10 minuti non
 
 ## Foto e allegati
 
-- Foto in orizzontale, possibilmente sotto 1 MB.
+- Foto in orizzontale, possibilmente sotto 1 MB. Il sito riduce da solo quelle più pesanti e ne toglie i dati nascosti, ma solo nella versione pubblicata: l'originale resta nell'archivio del sito.
+- **Prima di caricare una foto toglile la posizione**: sul telefono, al momento della condivisione, disattiva «Posizione» (iPhone: «Opzioni» in alto; Android: «Rimuovi dati sulla posizione»). Le foto mandate via WhatsApp non hanno già più la posizione.
 - **Mai minori riconoscibili** senza liberatoria valida per il web.
 - I PDF si caricano dalla libreria **Media** e si collegano nel testo; devono essere documenti pubblici, senza nomi, telefoni o dati di soci e famiglie.
 

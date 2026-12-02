@@ -39,7 +39,8 @@ Prima di fare push esegui sempre `npm run build`: un errore nel front matter di 
 | `src/pages/` | Rotte e pagine scritte in Astro (home, contatti, calendario, categorie, feed) |
 | `src/lib/calendar.ts` | Lettura del calendario pubblico (iCal) per `/capi/` |
 | `src/layouts/Layout.astro` | Struttura comune, meta SEO e script dei contenuti di terzi |
-| `public/images/AAAA/MM/` | Immagini e allegati, serviti così come sono |
+| `public/images/AAAA/MM/` | Immagini e allegati. Dopo ogni build le immagini sopra 1 MB vengono ridotte e private dei metadati EXIF nella sola versione pubblicata |
+| `scripts/optimize-images.mjs` | L'ottimizzazione delle immagini; si può lanciare anche a mano su `public/images` per alleggerire il repository |
 | `astro.config.mjs` | Dominio, sitemap e redirect delle pagine dismesse |
 | `docs/` | Piani e documentazione di progetto |
 
