@@ -44,6 +44,8 @@ Prima di fare push esegui sempre `npm run build`: un errore nel front matter di 
 
 ### Scrivere una news
 
+Il modo più semplice è **Pages CMS**: vedi la [guida per i capi](docs/guida-news.md) (configurazione in `.pages.yml`). Il CMS scrive per te un file come questo, che si può anche creare a mano:
+
 ```markdown
 ---
 title: "Uscita di apertura 2026"
@@ -80,6 +82,7 @@ Per YouTube usa sempre `youtube-nocookie.com`; per Vimeo aggiungi `dnt=1` all'in
 - Il repository appartiene all'account GitHub **`trec1agesci`**, legato all'email del gruppo. Solo questo account può cambiare le impostazioni (Pages, regole, variabili).
 - Chi mantiene il sito usa il **proprio** account GitHub, invitato come collaboratore (permesso Write).
 - Password, codici della verifica in due passaggi e codici di recupero dell'account stanno in un gestore di password condiviso tra almeno due persone del gruppo. **Mai nel repository, mai in chat o email.**
+- L'app GitHub di Pages CMS ha accesso in scrittura a questo solo repository. Chi entra dal CMS può modificare qualsiasi news: si abilitano solo capi in servizio.
 - Il branch `main` non può essere cancellato né riscritto con un force-push (ruleset). Secret scanning e push protection sono attivi.
 - A ogni cambio di anno scout: chi lascia il servizio perde l'accesso come collaboratore.
 
@@ -99,6 +102,7 @@ Né in un file, né in un commit, né in una issue o pull request, né in una bo
 
 ## Documentazione
 
+- [Come pubblicare una news](docs/guida-news.md): guida per i capi a Pages CMS.
 - [Piano di esecuzione dell'evolutiva](docs/piano-esecuzione-evolutiva.md): stato dei lavori, decisioni, richieste al gestore del dominio.
 - [Validazione del piano e roadmap](docs/Sito%20AGESCI%20Trecastagni%201%20%E2%80%93%20Validazione%20del%20piano%20e%20roadmap.md): analisi e raccomandazioni (02/12/2026).
 - [Piano di migrazione da WordPress](docs/piano-migrazione.md): documento storico (21/10/2026).

@@ -155,12 +155,21 @@ Decisioni del 02/12/2026:
 - **News** (`src/content.config.ts`, `src/lib/posts.ts`): `categories` accetta solo i valori di `CATEGORIES` (verificati: news 31, branco 10, reparto 10, clan 8); `description` facoltativa (max 160) usata per meta, feed ed elenchi al posto dell'estratto; `draft: true` e date future escluse in `getPosts()`, unico punto di lettura.
 - Verificato: build verde; bozza e news futura assenti da `dist/`; descrizione presente in meta, feed, home e categoria; una categoria sbagliata blocca la build con messaggio esplicito.
 
-### M7 – Pages CMS · 4 h
+### M7 – Pages CMS · 4 h · **fatto (in prova, solo account del gruppo)**
 
-- Prerequisiti esterni: verifica di sede e accordo di trattamento di Pages CMS (referente privacy); installazione dell'app GitHub sull'organizzazione (owner).
-- `.pages.yml` per `posts` (campi `description`, `draft`, `categories` a scelta multipla dai 4 valori ammessi); media in `public/uploads/AAAA/`.
-- Prova con 2 news reali scritte da 2 capi.
-- Rischio da accettare: l'app ha permesso di scrittura sul repo e il Markdown accetta HTML grezzo, quindi chi scrive dal CMS può inserire script. Gli autori sono fidati, ma va scritto in `README`.
+- App GitHub di Pages CMS installata dall'utente sull'account `trec1agesci`; [`.pages.yml`](../.pages.yml) solo per le news, campi in italiano, elenco per data, pagina Cache attiva; media in `public/images/` (stessa convenzione dei file esistenti).
+- Prova del 02/12/2026: creazione, modifica, bozza e cancellazione funzionano. Emerso e corretto un bug: Pages CMS salva l'ora locale senza fuso e la build (UTC) la vedeva un'ora nel futuro; ora le date senza fuso sono lette come ora italiana (`src/content.config.ts`).
+- Tempi: ogni salvataggio è online dopo 2–3 minuti; GitHub Pages fa tenere la cache al browser fino a 10 minuti. Scritto nella [guida per i capi](guida-news.md).
+- Alternativa scartata dall'utente dopo la prova: form `/scrivi/` con token GitHub condiviso (progettata, non realizzata).
+- Rischio accettato: l'app ha permesso di scrittura su contenuti e Actions; l'editor rich-text scarta script e iframe, ma un autore può comunque modificare qualsiasi file di contenuto. Gli autori sono capi abilitati uno per uno.
+
+**Prima di abilitare altri capi: valutazione del referente privacy.** Punti da sottoporre (fonti: [privacy](https://pagescms.org/privacy), [termini](https://pagescms.org/terms/), [documentazione](https://pagescms.org/docs/)):
+1. Titolare del servizio con sede a Singapore; paese e fornitore dei server non indicati: trasferimento extra-UE senza garanzie documentate (artt. 44–49 GDPR).
+2. Nessun accordo di trattamento dati (art. 28) né sezione GDPR; contatto unico `contact@pagescms.org`; conservazione «per il tempo necessario», senza termini.
+3. Dati trattati: email e nome di chi accede, dati di navigazione, cookie; copia in cache dei contenuti del sito (pubblici).
+4. Incongruenze: età minima 18 anni nei termini e 13 nella privacy; login social citati nella privacy ma non nella documentazione.
+5. Sottoresponsabili dichiarati: Stripe (pagamenti, non usato) e OpenAI (solo funzioni AI, da non usare).
+6. Modalità proposta per ridurre i dati: accesso solo con account GitHub dei capi già collaboratori, niente inviti via email, funzioni AI mai usate. In alternativa: self-hosting (server e segreti propri) o editor web di GitHub.
 
 ### M8 – Automazioni · 5 h
 
