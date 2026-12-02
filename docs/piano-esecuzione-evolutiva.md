@@ -176,7 +176,7 @@ Decisioni del 02/12/2026:
 Realizzato il 02/12/2026 (decisioni utente: build ferma se il calendario non si scarica, eventi dei prossimi 12 mesi):
 - `.github/dependabot.yml`: npm (minor e patch raggruppati) e azioni GitHub, settimanale. Il workflow di deploy ora fa una build di controllo sulle PR, senza pubblicare e con un gruppo di concorrenza separato.
 - `.github/workflows/links.yml`: lychee v2.9.0 a hash, il lunedì e a mano, su `dist/`; se trova link rotti la run fallisce e GitHub avvisa via email (nessuna issue, solo `contents: read`). Esclusi Facebook, Instagram, `share.google` e il dominio `trecastagni1.it` (da togliere dalle esclusioni dopo M5).
-- Calendario: `src/lib/calendar.ts` (ical.js, ricorrenze ed eccezioni gestite, fusi da VTIMEZONE) + `src/pages/capi.astro` al posto di `capi.md`; URL iCal pubblico in `src/consts.ts`. Iframe rimosso, privacy aggiornata. Download fallito → build ferma.
+- Calendario: `src/lib/calendar.ts` (ical.js, ricorrenze ed eccezioni gestite, fusi da VTIMEZONE) + `src/pages/capi.astro` al posto di `capi.md`, con vista Agenda (riquadro data) e vista Mese a griglia commutabili (script minimo; senza JavaScript resta l'agenda; il giorno di oggi lo calcola il browser); URL iCal pubblico in `src/consts.ts`. Iframe rimosso, privacy aggiornata. Download fallito → build ferma.
 - Cron giornaliero alle 4:00 UTC nel workflow di deploy.
 - Verificato: build con calendario reale (5 eventi da dicembre 2026); build con URL errato fallisce con «Calendario non scaricato: HTTP 404»; ricorrenza settimanale con EXDATE e occorrenza spostata espansa correttamente.
 - Rilevato: `npm audit` segnala 3 vulnerabilità (astro, esbuild, fast-xml-parser) preesistenti; le risolverà la prima PR di Dependabot.
