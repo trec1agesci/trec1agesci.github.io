@@ -174,12 +174,13 @@ const external = (l: NavLink) =>
 
 <style is:global>
 	:root {
-		--primary: #6528f7;
-		--primary-hover: #5511f8;
-		--deep: #5500a9;
-		--lavender: #f2f0fe;
-		--lavender-line: #d8d8f5;
-		--ink: #0f172a;
+		--primary: #442c77;
+		--primary-hover: #6a4bab;
+		--deep: #442c77;
+		--bg: #fdf7ff;
+		--lavender: #f1ebf8;
+		--lavender-line: #cac4d1;
+		--ink: #442c77;
 		--text: #212529;
 		--muted: #454f5e;
 	}
@@ -192,7 +193,7 @@ const external = (l: NavLink) =>
 		font-size: 17px;
 		line-height: 1.7;
 		color: var(--text);
-		background: var(--lavender);
+		background: var(--bg);
 		overflow-wrap: break-word;
 	}
 	h1,
@@ -257,6 +258,8 @@ const external = (l: NavLink) =>
 	/* Header */
 	.site-header {
 		background: var(--deep);
+		border-bottom: 4px solid;
+		border-image: linear-gradient(to right, #77dafa 0 42%, #e0371d 42% 58%, #f7e749 58%) 1;
 	}
 	.bar {
 		display: flex;
@@ -421,7 +424,7 @@ const external = (l: NavLink) =>
 		text-decoration: none;
 	}
 	.post-card h2 a:hover {
-		color: var(--primary);
+		color: var(--primary-hover);
 	}
 	.post-card .date {
 		color: var(--primary);
