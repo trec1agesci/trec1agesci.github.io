@@ -16,4 +16,4 @@ Vi ricordiamo che la messa delle ceneri di stasera si terrà comunque in santuar
 Rimaniamo a disposizione telefonica  
 La comunità capi
 
-https://sicilia.agesci.it/contagio-covid\_2019-sospensione-attivita-scout/
+<https://sicilia.agesci.it/contagio-covid_2019-sospensione-attivita-scout/>

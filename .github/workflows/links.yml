@@ -37,5 +37,7 @@ jobs:
             --exclude facebook\.com
             --exclude instagram\.com
             --exclude share\.google
+            --exclude google\.[a-z.]+/maps
+            --exclude maps\.app\.goo\.gl
             --exclude trecastagni1\.it
             'dist/**/*.html'

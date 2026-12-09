@@ -6,7 +6,7 @@ categories:
 coverImage: "/images/2016/10/sito_news_kit.jpg"
 ---
 
-### In tutti gli Scout Shop, dal 1 novembre, i nuovi iscritti della branca L/C potranno  approfittare del [Kit di benvenuto](http://www.fiordaliso.it/fileadmin/fiordaliso.it/Newsletter_2016/kit/volantino_kit_di_benvenuto.jpg "Opens external link in new window") ed acquistare lo Zaino Bagheera nato dalla cooperazione di Scout Tech con Ferrino e il saccoletto Tha Junior realizzato dalla Camp a soli **€99,90**, risparmiando ben €37,10. Inoltre c'è un prezioso **omaggio**, la **camicia dell'uniforme**nelle taglie junior.
+### In tutti gli Scout Shop, dal 1 novembre, i nuovi iscritti della branca L/C potranno  approfittare del Kit di benvenuto ed acquistare lo Zaino Bagheera nato dalla cooperazione di Scout Tech con Ferrino e il saccoletto Tha Junior realizzato dalla Camp a soli **€99,90**, risparmiando ben €37,10. Inoltre c'è un prezioso **omaggio**, la **camicia dell'uniforme**nelle taglie junior.
 
 **L'OFFERTA SCADE IL 31 GENNAIO 2017**
 
